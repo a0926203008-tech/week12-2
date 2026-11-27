@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Generate a modern, responsive, interactive PPT slide presentation webpage:
-index.html
+index.html with bulletproof CSS for slide isolation, full-width presentation, and smooth layout.
 """
 import os
 
@@ -56,14 +56,18 @@ html_content = r"""<!DOCTYPE html>
       background: #c5a059;
     }
 
-    /* Slide Transition */
+    /* Bulletproof Slide Transition & Visibility */
     .slide-item {
-      display: none;
+      display: none !important;
       opacity: 0;
+      width: 100% !important;
+      max-width: 100% !important;
+      flex-shrink: 0 !important;
       transition: opacity 0.3s ease-in-out;
     }
     .slide-item.active {
-      display: flex;
+      display: flex !important;
+      flex-direction: column !important;
       opacity: 1;
       animation: fadeIn 0.35s ease-out forwards;
     }
@@ -133,11 +137,11 @@ html_content = r"""<!DOCTYPE html>
     <div id="progressBar" class="bg-gradient-to-r from-milGold via-milCyan to-milGold h-1 w-0 transition-all duration-300"></div>
   </div>
 
-  <!-- MAIN SLIDES CONTAINER (16:9 ratio centered or full flexible) -->
-  <main class="flex-1 w-full max-w-7xl mx-auto p-3 md:p-6 overflow-y-auto flex items-center justify-center">
+  <!-- MAIN SLIDES CONTAINER (Full width, centered slide deck) -->
+  <main class="flex-1 w-full max-w-7xl mx-auto p-3 md:p-6 overflow-y-auto flex items-stretch justify-center">
 
     <!-- ==================== SLIDE 01: 封面 ==================== -->
-    <div class="slide-item active w-full h-full flex flex-col justify-center items-center text-center p-6 md:p-12 bg-milCard/80 rounded-2xl border border-milBorder glow-card relative overflow-hidden">
+    <div class="slide-item active w-full h-full justify-center items-center text-center p-6 md:p-12 bg-milCard/80 rounded-2xl border border-milBorder glow-card relative overflow-hidden">
       <div class="absolute -top-24 -right-24 w-96 h-96 bg-milGold/5 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-milCyan/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -152,7 +156,7 @@ html_content = r"""<!DOCTYPE html>
         </span>
       </h1>
 
-      <p class="text-base md:text-xl text-milMuted max-w-3xl mb-8 leading-relaxed">
+      <p class="text-base md:text-xl text-milMuted max-w-3xl mb-8 leading-relaxed break-keep">
         從美工視覺理論、精準提示詞工程、11 大國軍實務案例到 300 DPI 實體大圖輸出全解析
       </p>
 
@@ -162,16 +166,16 @@ html_content = r"""<!DOCTYPE html>
           <div class="text-white font-bold mt-0.5">基層行政與文宣人員</div>
         </div>
         <div class="bg-milDeep/60 p-2.5 rounded border border-milBorder">
-          <div class="text-milMuted">核心技能</div>
-          <div class="text-milCyan font-bold mt-0.5">AI 生圖 / 海報排版</div>
+          <div class="text-milCyan font-bold mt-0.5">核心技能</div>
+          <div class="text-white font-bold mt-0.5">AI 生圖 / 海報排版</div>
         </div>
         <div class="bg-milDeep/60 p-2.5 rounded border border-milBorder">
-          <div class="text-milMuted">實務案例</div>
-          <div class="text-milGold font-bold mt-0.5">11 組三軍典型情境</div>
+          <div class="text-milGold font-bold mt-0.5">實務案例</div>
+          <div class="text-white font-bold mt-0.5">11 組三軍典型情境</div>
         </div>
         <div class="bg-milDeep/60 p-2.5 rounded border border-milBorder">
-          <div class="text-milMuted">機密等級</div>
-          <div class="text-green-400 font-bold mt-0.5">公開 / 教育訓練</div>
+          <div class="text-green-400 font-bold mt-0.5">機密等級</div>
+          <div class="text-white font-bold mt-0.5">公開 / 教育訓練</div>
         </div>
       </div>
 
@@ -183,7 +187,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 02: 痛點與價值 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Chapter 01 ｜ 緒論與現代化思維</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">基層文宣痛點 vs. 生成式 AI 賦能價值</h2>
@@ -223,7 +227,7 @@ html_content = r"""<!DOCTYPE html>
           <ul class="space-y-3 text-sm text-milText leading-relaxed">
             <li class="flex items-start gap-2">
               <span class="text-milCyan font-bold">•</span>
-              <span><strong>視覺發想極速成型</strong>：數分鐘內生成多種構圖、色調與情境的雛形，瞬間凝聚主視覺共識。</span>
+              <span><strong>視覺發想極速成型</strong>：數分鐘內生成多種構圖、色調與情境的雛形，迅速確認主視覺方向。</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-milCyan font-bold">•</span>
@@ -243,56 +247,56 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 03: 保防五大鐵律 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
-      <div class="mb-4">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card overflow-y-auto">
+      <div class="mb-3">
         <span class="text-xs font-mono text-milRed tracking-widest uppercase">Security & Compliance ｜ 保防與法規紀律</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">國軍行政人員應用生成式 AI 之「五大保防鐵律」</h2>
       </div>
 
-      <p class="text-xs md:text-sm text-milMuted mb-4">
+      <p class="text-xs md:text-sm text-milMuted mb-3">
         依據國防部《國軍保防工作手冊》與行政院《政府機關使用生成式AI參考指引》，軍職同仁在使用雲端 AI 平台時必須恪遵以下紀律：
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-milDeep/70 p-4 rounded-xl border-l-4 border-milRed">
-          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5">
-            <span>🛡️ 鐵律一</span> 絕對禁止輸入涉密公文
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+        <div class="bg-milDeep/70 p-3.5 rounded-xl border-l-4 border-milRed">
+          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🛡️ 鐵律一</span> <span>禁止輸入涉密公文</span>
           </div>
           <p class="text-xs text-milMuted leading-relaxed">
             嚴禁將真實作戰計畫代號、真實受校番號、戰備兵力部署座標、加密頻率與未公開公文輸入雲端 AI 平台，防範機敏外流。
           </p>
         </div>
 
-        <div class="bg-milDeep/70 p-4 rounded-xl border-l-4 border-milRed">
-          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5">
-            <span>🛡️ 鐵律二</span> 嚴禁生成涉密裝備內部細節
+        <div class="bg-milDeep/70 p-3.5 rounded-xl border-l-4 border-milRed">
+          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🛡️ 鐵律二</span> <span>嚴禁生成裝備內部構造</span>
           </div>
           <p class="text-xs text-milMuted leading-relaxed">
             我國現役主力裝備（如飛彈導引段、雷達內部電路、潛艦管路），嚴禁嘗試藉由 AI 描繪內部技術；文宣以公開大部外觀為主。
           </p>
         </div>
 
-        <div class="bg-milDeep/70 p-4 rounded-xl border-l-4 border-milRed">
-          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5">
-            <span>🛡️ 鐵律三</span> 杜絕偽冒混淆真實新聞
+        <div class="bg-milDeep/70 p-3.5 rounded-xl border-l-4 border-milRed">
+          <div class="text-milRed font-bold text-sm mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🛡️ 鐵律三</span> <span>杜絕偽冒混淆真實照片</span>
           </div>
           <p class="text-xs text-milMuted leading-relaxed">
-            AI 生成圖屬藝術文宣創作，嚴禁在官方發言場合中將其偽稱為「實兵操演現場真實照片」，維護國軍新聞紀實之崇高公信力。
+            AI 生成圖屬藝術文宣創作，嚴禁在官方發言場合將其偽稱為「實兵操演現場真實照片」，維護國軍新聞紀實之崇高公信力。
           </p>
         </div>
 
-        <div class="bg-milDeep/70 p-4 rounded-xl border-l-4 border-milGold md:col-span-1.5">
-          <div class="text-milGold font-bold text-sm mb-1.5 flex items-center gap-1.5">
-            <span>🛡️ 鐵律四</span> 離線與封閉環境優先原則
+        <div class="bg-milDeep/70 p-3.5 rounded-xl border-l-4 border-milGold md:col-span-1">
+          <div class="text-milGold font-bold text-sm mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🛡️ 鐵律四</span> <span>離線與封閉環境優先</span>
           </div>
           <p class="text-xs text-milMuted leading-relaxed">
-            高畫質超解析度放大與排版，優先使用手冊推薦之開源離線工具（如 Upscayl），確保內部公務資料與實體外網實體隔離。
+            高畫質超解析度放大與排版，優先使用手冊推薦之開源離線工具（如 Upscayl），確保內部公務資料與外部網路實體隔離。
           </p>
         </div>
 
-        <div class="bg-milDeep/70 p-4 rounded-xl border-l-4 border-milGold md:col-span-2">
-          <div class="text-milGold font-bold text-sm mb-1.5 flex items-center gap-1.5">
-            <span>🛡️ 鐵律五</span> 文宣品出刊前雙重權限審查
+        <div class="bg-milDeep/70 p-3.5 rounded-xl border-l-4 border-milGold md:col-span-2">
+          <div class="text-milGold font-bold text-sm mb-1.5 flex items-center gap-1.5 whitespace-nowrap">
+            <span>🛡️ 鐵律五</span> <span>文宣品出刊前雙重權限審查機制</span>
           </div>
           <p class="text-xs text-milMuted leading-relaxed">
             所有以 AI 輔助製作之大型海報、展版或文宣摺頁，送印公開前均須循政戰作業程序逐級呈報單位政戰主管及權責主官核定。
@@ -302,7 +306,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 04: SOP 標準流程 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Workflow & SOP ｜ 標準作業程序</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">國軍 AI 文宣大海報標準製作流程 (SOP)</h2>
@@ -372,7 +376,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 05: 構圖理論 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Aesthetics 01 ｜ 美工構圖理論</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">三大視覺構圖法則在軍事文宣中的應用</h2>
@@ -444,10 +448,10 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 06: 預留留白 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Aesthetics 02 ｜ 海報生命線</span>
-        <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">預留留白 (Negative Space / Copy Space) 觀念</h2>
+        <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">預留留白 (Negative Space / Copy Space) 核心觀念</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
@@ -482,7 +486,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 07: 光影理論 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Aesthetics 03 ｜ 光影理論</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">光影賦予鋼鐵軍魂：四大光學修飾策略</h2>
@@ -536,7 +540,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 08: 色彩學與字體 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Aesthetics 04 ｜ 色彩學與字體層級</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">三軍標準色碼心理學與海報視覺層級</h2>
@@ -580,7 +584,7 @@ html_content = r"""<!DOCTYPE html>
             </div>
             <div class="p-2.5 rounded bg-milNavy/60 border border-milBorder">
               <div class="text-milCyan font-bold text-xs mb-1">第二層級：副標題與活動宣傳語</div>
-              <p>字級為主標題 40%~50%，解釋背景（如「115年國軍專業人才招募」）。</p>
+              <p>字級為主標題 40%~50%，解釋背景（如「115年國軍志願役專業預備軍官招募」）。</p>
             </div>
             <div class="p-2.5 rounded bg-milNavy/60 border border-milBorder">
               <div class="text-white font-bold text-xs mb-1">第三層級：行動呼籲與聯絡資訊</div>
@@ -592,7 +596,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 09: 提示詞五大支柱語法 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Prompt Engineering ｜ 提示詞工程</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">軍事文宣提示詞五大支柱公式</h2>
@@ -662,7 +666,7 @@ html_content = r"""<!DOCTYPE html>
 
     <!-- ==================== SLIDES 10 ~ 20: 11 大軍事案例情境 ==================== -->
     <!-- CASE 1 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 01 ｜ 招募行政業務</span>
@@ -671,7 +675,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <!-- Poster Graphic -->
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case1_recruitment.png" alt="招募海報示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
@@ -706,7 +710,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 2 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 02 ｜ 作戰演訓紀實</span>
@@ -715,7 +719,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 3:4</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case2_hankuaug.png" alt="漢光演習示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -748,7 +752,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 3 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 03 ｜ 海疆守護遠航</span>
@@ -757,7 +761,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case3_navy.png" alt="海軍艦隊海報示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -790,7 +794,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 4 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 04 ｜ 空防主權威懾</span>
@@ -799,7 +803,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case4_airforce.png" alt="空軍戰機示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -832,7 +836,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 5 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 05 ｜ 愛民救災紀實</span>
@@ -841,7 +845,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 3:4</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case5_disaster_relief.png" alt="防救災海報示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -874,7 +878,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 6 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 06 ｜ 榮譽慶典主視覺</span>
@@ -883,7 +887,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case6_armed_forces_day.png" alt="軍人節主視覺示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -907,7 +911,7 @@ html_content = r"""<!DOCTYPE html>
               <pre id="c6_pos" class="text-[11px] text-milText font-mono whitespace-pre-wrap leading-tight max-h-36 overflow-y-auto bg-milNavy/60 p-2 rounded border border-milBorder/50">Prestigious and solemn keynote visual poster celebrating ROC Armed Forces Day (September 3rd). Stately close-up of distinguished Taiwanese military officer standing at rigorous attention in pristine dark navy formal dress uniform. On chest, prestigious military medals, gold braided aiguillette, and honorable ribbon bars meticulously pinned, catching brilliant theatrical spotlight gleam. Flawless symmetry, heroic vertical posture, chin held high with unwavering dignity. Rich backdrop of ceremonial crimson transitioning into royal navy blue, subtle golden embossed national emblem watermark. Golden light flare crossing medals. Upper half maintains immaculate dark negative space designed for formal event title. Masterpiece studio lighting, Hasselblad 120mm macro, 8k --ar 2:3 --v 6.1</pre>
             </div>
             <div class="mt-2 text-[11px] text-milMuted flex items-center justify-between">
-              <span><strong>實體尺寸</strong>：國軍文藝中心簽到背板 (寬 3m × 高 4.5m)</span>
+              <span><strong>實體尺寸</strong>：國軍文藝中心簽到主看板 (寬 3m × 高 4.5m)</span>
               <span class="text-milGold font-mono">政治作戰局</span>
             </div>
           </div>
@@ -916,7 +920,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 7 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 07 ｜ 保防資安警戒</span>
@@ -925,7 +929,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case7_security.png" alt="保防安全示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -958,7 +962,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 8 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 08 ｜ 全民後備動員</span>
@@ -967,7 +971,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 3:4</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case8_reservist.png" alt="後備教召示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -988,7 +992,7 @@ html_content = r"""<!DOCTYPE html>
                   [複製提示詞]
                 </button>
               </div>
-              <pre id="c8_pos" class="text-[11px] text-milText font-mono whitespace-pre-wrap leading-tight max-h-36 overflow-y-auto bg-milNavy/60 p-2 rounded border border-milBorder/50">Authentic gritty documentary military poster honoring Taiwanese army reservist mobilization training. Intense macro portrait of mature, determined Taiwanese reservist soldier in modern digital camouflage gear and tactical vest, participating in rigorous tactical drills. Real beads of sweat rolling down weathered cheek, dirt smudges on jawline showing honest dedication, focused gaze peering through iron sights. In background, squad mates advancing across rural farmland defense perimeter under overcast skies. Desaturated tactical greens, earthy clay tones, high dynamic range capturing uniform weave. Ample quiet space at top for slogans. Canon EOS R5, RF 85mm f/1.2L at f/2.0, razor-sharp focus on eye, cinematic realism, 8k --ar 3:4 --v 6.1 --style raw</pre>
+              <pre id="c8_pos" class="text-[11px] text-milText font-mono whitespace-pre-wrap leading-tight max-h-36 overflow-y-auto bg-milNavy/60 p-2 rounded border border-milBorder/50">Authentic gritty documentary military poster honoring Taiwanese army reservist mobilization training. Intense macro portrait of mature, determined Taiwanese reservist soldier in modern digital camouflage gear and tactical vest, participating in tactical drills. Real beads of sweat rolling down weathered cheek, dirt smudges on jawline showing honest dedication, focused gaze peering through iron sights. In background, squad mates advancing across rural farmland defense perimeter under overcast skies. Desaturated tactical greens, earthy clay tones, high dynamic range capturing uniform weave. Ample quiet space at top for slogans. Canon EOS R5, RF 85mm f/1.2L at f/2.0, razor-sharp focus on eye, cinematic realism, 8k --ar 3:4 --v 6.1 --style raw</pre>
             </div>
             <div class="mt-2 text-[11px] text-milMuted flex items-center justify-between">
               <span><strong>標語設計</strong>：魏碑體「召之即來・來之能戰——就地動員保家邦」</span>
@@ -1000,7 +1004,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 9 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 09 ｜ 官兵身心守護</span>
@@ -1009,7 +1013,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 3:4</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case9_mental_health.png" alt="心輔關懷示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -1042,7 +1046,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 10 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 10 ｜ 全民同樂嘉年華</span>
@@ -1051,7 +1055,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case10_open_day.png" alt="營區開放日海報示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -1084,7 +1088,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- CASE 11 -->
-    <div class="slide-item w-full h-full flex-col justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-4 md:p-8 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milGold">Case Study 11 ｜ 國防科技自主</span>
@@ -1093,7 +1097,7 @@ html_content = r"""<!DOCTYPE html>
         <span class="px-2.5 py-1 bg-milNavy rounded text-xs text-milCyan font-mono">--ar 2:3</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 overflow-hidden items-center">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 flex-1 overflow-hidden items-center">
         <div class="md:col-span-5 h-full max-h-[460px] flex items-center justify-center bg-milDeep/50 p-2 rounded-xl border border-milBorder">
           <img src="assets/fig_case11_defense_tech.png" alt="國防自主特展示意圖" class="max-h-full rounded-lg shadow-2xl cursor-pointer hover:scale-[1.02] transition" onclick="openLightbox(this.src)">
         </div>
@@ -1126,7 +1130,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 21: 電腦操作與局部重繪 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Computer Operations 01 ｜ 電腦實機操作</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">生圖操作與局部重繪 (Inpainting) 瑕疵修復</h2>
@@ -1177,7 +1181,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 22: 超解析度放大 300 DPI ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Computer Operations 02 ｜ 印刷解析度管理</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">AI 圖片超解析度無損放大（從 72 跳躍至 300 DPI）</h2>
@@ -1226,7 +1230,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 23: 後期排版與 CMYK 色彩 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">Computer Operations 03 ｜ 排版與印刷校色</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">海報後期排版合成與 RGB 轉 CMYK 校色指引</h2>
@@ -1267,7 +1271,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 24: 互動式出刊自我審查 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card overflow-y-auto">
       <div class="flex items-center justify-between mb-3 border-b border-milBorder pb-2">
         <div>
           <span class="text-xs font-mono text-milRed uppercase tracking-wider">Quality Assurance ｜ 互動式安全審查</span>
@@ -1336,7 +1340,7 @@ html_content = r"""<!DOCTYPE html>
     </div>
 
     <!-- ==================== SLIDE 25: 參考文獻與結語 ==================== -->
-    <div class="slide-item w-full h-full flex-col justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
+    <div class="slide-item w-full h-full justify-center p-6 md:p-10 bg-milCard/80 rounded-2xl border border-milBorder glow-card">
       <div class="mb-4">
         <span class="text-xs font-mono text-milGold tracking-widest uppercase">References & Conclusion ｜ 文獻與結語</span>
         <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">參考文獻、法規來源與結語</h2>
@@ -1659,4 +1663,4 @@ html_content = r"""<!DOCTYPE html>
 with open(HTML_PATH, "w", encoding="utf-8") as f:
     f.write(html_content)
 
-print(f"Generated {HTML_PATH} successfully!")
+print("Updated index.html successfully!")
